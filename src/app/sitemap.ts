@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://saralgati-685823552970.asia-south1.run.app';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://saralgati.onrender.com';
   
   return [
     { url: `${baseUrl}`, lastModified: new Date(), changeFrequency: 'monthly', priority: 1.0 },

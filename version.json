@@ -1,7 +1,7 @@
 {
   "version_code": 128,
   "version_name": "6.2.7",
-  "download_url": "https://saralgati-685823552970.asia-south1.run.app/api/download",
+  "download_url": "https://saralgati.onrender.com/api/download",
   "force_update": false,
   "changelog": "Update LoRA autonomous training cadence from weekly to fortnightly (alternate Wednesdays). Added mathematical parity gate to schedule runs in weekly-lora-training and deploy-lora-adapter workflows."
 }

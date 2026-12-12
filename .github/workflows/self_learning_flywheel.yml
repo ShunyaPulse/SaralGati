@@ -31,7 +31,7 @@ jobs:
 
       - name: Run Cloud Self-Learning Pipeline
         env:
-          SARALGATI_API_URL: ${{ vars.SARALGATI_API_URL || 'https://saralgati-685823552970.asia-south1.run.app' }}
+          SARALGATI_API_URL: ${{ vars.SARALGATI_API_URL || 'https://saralgati.onrender.com' }}
           DEVICE_TOKEN: ${{ secrets.DEVICE_TOKEN }}
           API_SECRET: ${{ secrets.API_SECRET }}
           FLYWHEEL_SECRET: ${{ secrets.FLYWHEEL_SECRET }}

@@ -65,7 +65,7 @@ jobs:
 
       - name: Google Auth
         id: auth
-        if: env.GCP_CREDS != ''
+        if: env.GCP_CREDS != '' && vars.ENABLE_CLOUD_RUN_DEPLOY == 'true'
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
         env:
           GCP_CREDS: ${{ secrets.GCP_CREDENTIALS }}
@@ -73,13 +73,13 @@ jobs:
           credentials_json: "${{ secrets.GCP_CREDENTIALS }}"
 
       - name: Set up Cloud SDK
-        if: env.GCP_CREDS != ''
+        if: env.GCP_CREDS != '' && vars.ENABLE_CLOUD_RUN_DEPLOY == 'true'
         uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
         env:
           GCP_CREDS: ${{ secrets.GCP_CREDENTIALS }}
 
       - name: Deploy to Cloud Run
-        if: env.GCP_CREDS != ''
+        if: env.GCP_CREDS != '' && vars.ENABLE_CLOUD_RUN_DEPLOY == 'true'
         env:
           GCP_CREDS: ${{ secrets.GCP_CREDENTIALS }}
           REPO_IMAGE_NAME: ${{ env.IMAGE_NAME }}

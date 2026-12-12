@@ -844,7 +844,7 @@ Return ONLY a valid JSON array, no markdown fences:
             headers = {
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {api_key}",
-                "HTTP-Referer": "https://saralgati-685823552970.asia-south1.run.app",
+                "HTTP-Referer": "https://saralgati.onrender.com",
                 "X-Title": "SaralGati",
             }
             payload = {
@@ -1528,7 +1528,7 @@ def run_cloud_self_learning(api_url, auth_token=None, gemini_keys_pool=None, gro
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="SaralGati 100% Cloud-Based Autonomous Self-Learning")
-    parser.add_argument("--url", default=os.environ.get("SARALGATI_API_URL", "https://saralgati-685823552970.asia-south1.run.app"),
+    parser.add_argument("--url", default=os.environ.get("SARALGATI_API_URL", "https://saralgati.onrender.com"),
                         help="SaralGati backend API base URL")
     parser.add_argument("--token", default=os.environ.get("DEVICE_TOKEN", None), help="Device token (optional)")
     parser.add_argument("--gemini-keys", default=None, help="Comma-separated Gemini API keys pool (overrides env)")

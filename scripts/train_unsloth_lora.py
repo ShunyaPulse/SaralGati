@@ -19,7 +19,7 @@ import requests
 # Enforce Single GPU for Maximum Unsloth Speed
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 
-SARALGATI_API_URL = os.environ.get("SARALGATI_API_URL", "https://saralgati-685823552970.asia-south1.run.app")
+SARALGATI_API_URL = os.environ.get("SARALGATI_API_URL", "https://saralgati.onrender.com")
 CLOUDFLARE_ACCOUNT_ID = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
 CLOUDFLARE_API_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN")
 # Shared secret for the internal training-data export. There is deliberately no

@@ -67,7 +67,7 @@ jobs:
         run: |
           BASE_VERSION=$(jq -r '.version_name' version.json 2>/dev/null || echo "6.0.0")
           BASE_CODE=$(jq -r '.version_code' version.json 2>/dev/null || echo "$RUN_NUM")
-          DOWNLOAD_URL=$(jq -r '.download_url // "https://saralgati-685823552970.asia-south1.run.app/api/download"' version.json 2>/dev/null)
+          DOWNLOAD_URL=$(jq -r '.download_url // "https://saralgati.onrender.com/api/download"' version.json 2>/dev/null)
           FORCE_UPDATE=$(jq -r '.force_update // false' version.json 2>/dev/null)
           CHANGELOG=$(jq -r '.changelog // ""' version.json 2>/dev/null)
           CODE="${INPUT_CODE:-$BASE_CODE}"

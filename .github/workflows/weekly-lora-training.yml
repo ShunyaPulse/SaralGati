@@ -33,7 +33,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_FORCE_TRAIN: ${{ inputs.force_train || 'false' }}
           FLYWHEEL_SECRET: ${{ secrets.FLYWHEEL_SECRET }}
-          API_URL: "https://saralgati-685823552970.asia-south1.run.app/api/v1/agent/training-data?status=flywheel&limit=10000"
+          API_URL: "https://saralgati.onrender.com/api/v1/agent/training-data?status=flywheel&limit=10000"
         run: |
           FORCE="$INPUT_FORCE_TRAIN"
           # Check fortnightly schedule: alternate Wednesdays (runs on parity 1, skips on parity 0)
@@ -72,12 +72,12 @@ jobs:
           FLYWHEEL_SECRET: ${{ secrets.FLYWHEEL_SECRET }}
         run: |
           curl -fsS -H "x-flywheel-secret: $FLYWHEEL_SECRET" \
-            "https://saralgati-685823552970.asia-south1.run.app/api/v1/agent/training-data?status=flywheel&format=jsonl&limit=10000" \
+            "https://saralgati.onrender.com/api/v1/agent/training-data?status=flywheel&format=jsonl&limit=10000" \
             -o dataset.jsonl
           echo "Downloaded $(wc -l < dataset.jsonl) SFT rows to dataset.jsonl"
 
           curl -fsS -H "x-flywheel-secret: $FLYWHEEL_SECRET" \
-            "https://saralgati-685823552970.asia-south1.run.app/api/v1/agent/training-data?type=fraud&mode=sft&format=jsonl&limit=10000" \
+            "https://saralgati.onrender.com/api/v1/agent/training-data?type=fraud&mode=sft&format=jsonl&limit=10000" \
             -o fraud_dataset.jsonl 2>/dev/null || true
           if [ -s fraud_dataset.jsonl ]; then
             FRAUD_LINES=$(wc -l < fraud_dataset.jsonl)
@@ -89,13 +89,13 @@ jobs:
           # Download contrastive DPO preference pairs (elder corrections + fraud misses)
           : > dpo_dataset.jsonl
           curl -fsS -H "x-flywheel-secret: $FLYWHEEL_SECRET" \
-            "https://saralgati-685823552970.asia-south1.run.app/api/v1/agent/training-data?type=dpo&format=jsonl&limit=5000" \
+            "https://saralgati.onrender.com/api/v1/agent/training-data?type=dpo&format=jsonl&limit=5000" \
             -o guidance_dpo.jsonl 2>/dev/null || true
           if [ -s guidance_dpo.jsonl ]; then
             cat guidance_dpo.jsonl >> dpo_dataset.jsonl
           fi
           curl -fsS -H "x-flywheel-secret: $FLYWHEEL_SECRET" \
-            "https://saralgati-685823552970.asia-south1.run.app/api/v1/agent/training-data?type=fraud&mode=dpo&format=jsonl&limit=5000" \
+            "https://saralgati.onrender.com/api/v1/agent/training-data?type=fraud&mode=dpo&format=jsonl&limit=5000" \
             -o fraud_dpo.jsonl 2>/dev/null || true
           if [ -s fraud_dpo.jsonl ]; then
             cat fraud_dpo.jsonl >> dpo_dataset.jsonl

@@ -13,7 +13,7 @@ import javax.crypto.spec.SecretKeySpec
 import android.util.Base64
 
 object NetworkModule {
-    private const val BASE_URL = "https://saralgati-685823552970.asia-south1.run.app/"
+    private const val BASE_URL = "https://saralgati.onrender.com/"
 
     var tokenProvider: (() -> String?)? = null
     var baseUrlProvider: (() -> String?)? = null
